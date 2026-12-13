@@ -91,7 +91,13 @@ namespace StajYerim.Application.Services
             await _unitOfWork.CompleteAsync();
 
             // Bildirim gönder (Öğrenciye)
-            var statusTr = dto.Status == "Accepted" ? "Kabul Edildi" : (dto.Status == "Declined" ? "Reddedildi" : dto.Status);
+            var statusTr = dto.Status switch
+            {
+                "Accepted" => "Kabul Edildi",
+                "Rejected" => "Reddedildi",
+                "InReview" => "İnceleniyor",
+                _ => "Bekliyor"
+            };
             await _notificationService.CreateNotificationAsync(
                 application.StudentId,
                 "Başvuru Durumunuz Güncellendi",

@@ -132,8 +132,7 @@ namespace StajYerim.Application.Services
             await _unitOfWork.CompleteAsync();
 
             // Bildirim Gönder (Şirkete)
-            var studentProfile = await _studentRepository.GetProfileByUserIdAsync(studentUserId);
-            var studentName = studentProfile?.User?.FullName ?? "Bir öğrenci";
+            var studentName = invitation.Student?.User?.FullName ?? "Bir öğrenci";
             var statusTr = dto.Status == "Accepted" ? "Kabul Etti" : "Reddetti";
             
             await _notificationService.CreateNotificationAsync(

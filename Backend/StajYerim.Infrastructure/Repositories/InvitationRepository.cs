@@ -19,6 +19,7 @@ namespace StajYerim.Infrastructure.Repositories
             return await _context.Invitations
                 .Include(i => i.Company)
                 .Include(i => i.Student)
+                    .ThenInclude(s => s.User)
                 .Include(i => i.Posting)
                 .FirstOrDefaultAsync(i => i.Id == invitationId);
         }
@@ -38,6 +39,8 @@ namespace StajYerim.Infrastructure.Repositories
             return await _context.Invitations
                 .Include(i => i.Company)
                     .ThenInclude(c => c.User)
+                .Include(i => i.Student)
+                    .ThenInclude(s => s.User)
                 .Include(i => i.Posting)
                 .Where(i => i.StudentId == studentId)
                 .OrderByDescending(i => i.SentAt)
@@ -47,6 +50,8 @@ namespace StajYerim.Infrastructure.Repositories
         public async Task<List<Invitation>> GetInvitationsByCompanyIdAsync(int companyId)
         {
             return await _context.Invitations
+                .Include(i => i.Company)
+                    .ThenInclude(c => c.User)
                 .Include(i => i.Student)
                     .ThenInclude(s => s.User)
                 .Include(i => i.Posting)
