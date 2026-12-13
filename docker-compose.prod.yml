@@ -6,7 +6,7 @@ services:
     container_name: stajyerim_db_prod
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: ${DB_PASSWORD:-S3cur3P@ssw0rd2026!}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD .env dosyasında tanımlanmalı}
       POSTGRES_DB: StajYerimDb
     volumes:
       - postgres_data_prod:/var/lib/postgresql/data
@@ -21,10 +21,12 @@ services:
     container_name: stajyerim_backend_prod
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
-      - ConnectionStrings__DefaultConnection=Host=db;Database=StajYerimDb;Username=postgres;Password=${DB_PASSWORD:-S3cur3P@ssw0rd2026!}
-      - Jwt__Key=${JWT_KEY:-SuperSecretProductionKeyForStajYerimApp2026!!}
+      - ConnectionStrings__DefaultConnection=Host=db;Database=StajYerimDb;Username=postgres;Password=${DB_PASSWORD:?DB_PASSWORD .env dosyasında tanımlanmalı}
+      - Jwt__Key=${JWT_KEY:?JWT_KEY .env dosyasında tanımlanmalı}
       - Jwt__Issuer=StajYerimApi
       - Jwt__Audience=StajYerimClient
+      - Gemini__ApiKey=${GEMINI_API_KEY:-}
+      - EmailSettings__Password=${EMAIL_PASSWORD:-}
       - CorsOrigins=http://localhost # Production Domain (Örn: https://stajyerim.com)
     depends_on:
       - db

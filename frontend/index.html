@@ -1,10 +1,19 @@
 <!doctype html>
-<html lang="en">
+<html lang="tr">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>frontend</title>
+    <meta name="description" content="StajYerim: Üniversite öğrencilerini yeteneklerine en uygun staj ilanlarıyla, şirketleri doğru adaylarla yapay zeka destekli eşleştirme ile buluşturur." />
+    <meta name="theme-color" content="#2563eb" />
+    <title>StajYerim · Yeteneğine uygun stajı bul</title>
+    <script>
+      // Tema yanıp sönmesini (FOUC) önlemek için React yüklenmeden önce uygula
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

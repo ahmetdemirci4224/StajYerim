@@ -12,6 +12,7 @@
 **/dist/
 **/build/
 frontend/.env
+.env
 
 # Docker & OS
 .DS_Store
