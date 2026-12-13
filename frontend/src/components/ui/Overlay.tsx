@@ -94,7 +94,7 @@ export function Modal({ open, onClose, title, description, children, footer, siz
   );
 }
 
-export function Drawer({ open, onClose, title, description, children, footer }: Omit<DialogProps, 'size'>) {
+export function Drawer({ open, onClose, title, description, children, footer, wide }: Omit<DialogProps, 'size'> & { wide?: boolean }) {
   const ref = useDialogBehavior(open, onClose);
   const titleId = useId();
   return createPortal(
@@ -109,7 +109,7 @@ export function Drawer({ open, onClose, title, description, children, footer }: 
           <motion.aside
             ref={ref}
             role="dialog" aria-modal="true" aria-labelledby={titleId}
-            className="absolute inset-y-0 right-0 flex w-full max-w-xl flex-col border-l border-border bg-card shadow-lift"
+            className={cn('absolute inset-y-0 right-0 flex w-full flex-col border-l border-border bg-card shadow-lift', wide ? 'max-w-3xl' : 'max-w-xl')}
             initial={{ x: '100%' }}
             animate={{ x: 0, transition: { type: 'spring', damping: 30, stiffness: 300 } }}
             exit={{ x: '100%', transition: { duration: 0.2 } }}
@@ -169,7 +169,20 @@ export function Tabs<T extends string>({ tabs, value, onChange, className, layou
   layoutId?: string;
 }) {
   return (
-    <div role="tablist" className={cn('inline-flex gap-1 rounded-xl bg-muted p-1', className)}>
+    <div
+      role="tablist"
+      className={cn('inline-flex gap-1 rounded-xl bg-muted p-1', className)}
+      onKeyDown={(e) => {
+        // Ok tuşlarıyla sekmeler arası gezinme (WAI-ARIA tabs deseni)
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'Home' && e.key !== 'End') return;
+        e.preventDefault();
+        const i = tabs.findIndex((t) => t.value === value);
+        const n = tabs.length;
+        const next = e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + n) % n;
+        onChange(tabs[next]!.value);
+        (e.currentTarget.children[next] as HTMLElement | undefined)?.focus();
+      }}
+    >
       {tabs.map((t) => {
         const active = t.value === value;
         return (
@@ -177,6 +190,7 @@ export function Tabs<T extends string>({ tabs, value, onChange, className, layou
             key={t.value}
             role="tab"
             aria-selected={active}
+            tabIndex={active ? 0 : -1}
             onClick={() => onChange(t.value)}
             className={cn('relative flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors', active ? 'text-foreground' : 'text-muted-foreground hover:text-foreground')}
           >

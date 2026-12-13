@@ -16,5 +16,7 @@ export function getErrorMessage(err: unknown, fallback = 'Bir hata oluştu. Lüt
     }
     if (err.response.status === 403) return 'Bu işlem için yetkiniz yok.';
   }
+  // endpoints.ts unwrap(): 200 ama isSuccess=false → backend mesajı Error.message içinde, `result` alanıyla işaretli.
+  if (err instanceof Error && 'result' in err && err.message) return err.message;
   return fallback;
 }
