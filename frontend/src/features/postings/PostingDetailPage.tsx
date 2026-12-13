@@ -198,7 +198,7 @@ export default function PostingDetailPage() {
       </div>
 
       {action && createPortal(
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-glass-border bg-glass px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-xl lg:hidden">
+        <div data-bottom-bar className="fixed inset-x-0 bottom-0 z-40 border-t border-glass-border bg-glass px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-xl lg:hidden">
           <div className="mx-auto flex max-w-xl items-center gap-3">
             {matchScore !== undefined && <ProgressRing value={matchScore} size={44} stroke={4} />}
             {action}

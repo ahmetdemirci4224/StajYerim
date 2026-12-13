@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Logo } from './Logo';
+import { useAuth } from '../../lib/session';
 
 const columns = [
   {
@@ -28,7 +29,10 @@ const columns = [
   },
 ];
 
+const GUEST_ONLY = new Set(['/kayit', '/giris']);
+
 export function Footer() {
+  const { session } = useAuth();
   return (
     <footer className="mt-16 border-t border-border bg-card/50">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_repeat(3,1fr)]">
@@ -42,7 +46,7 @@ export function Footer() {
           <nav key={c.title} aria-label={c.title}>
             <h2 className="text-sm font-bold">{c.title}</h2>
             <ul className="mt-2">
-              {c.links.map((l) => (
+              {c.links.filter((l) => !session || !GUEST_ONLY.has(l.to)).map((l) => (
                 <li key={l.label}>
                   <Link to={l.to} className="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-foreground md:min-h-9">
                     {l.label}

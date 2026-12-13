@@ -328,7 +328,7 @@ export default function ChatAssistant() {
         whileHover={reduce ? undefined : { scale: 1.06 }}
         whileTap={{ scale: 0.94 }}
         className={cn(
-          'fixed bottom-6 right-6 z-50 grid size-14 place-items-center rounded-full bg-linear-to-br from-primary to-primary-hover text-on-primary shadow-glow',
+          'fixed bottom-6 right-6 z-50 max-lg:in-[body:has([data-bottom-bar])]:bottom-24 grid size-14 place-items-center rounded-full bg-linear-to-br from-primary to-primary-hover text-on-primary shadow-glow',
           open && 'max-sm:hidden',
         )}
       >

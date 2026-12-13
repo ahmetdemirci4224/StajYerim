@@ -40,12 +40,16 @@ export function TiltCard({ children, className, maxTilt = 6 }: { children: React
   const sy = useSpring(y, { stiffness: 200, damping: 20 });
   const rotateX = useTransform(sy, [0, 1], [maxTilt, -maxTilt]);
   const rotateY = useTransform(sx, [0, 1], [-maxTilt, maxTilt]);
+  // Dururken transform'u tamamen kaldır: kalıcı 3D katman Chromium'da metni bulanık çizer.
+  const transform = useTransform([rotateX, rotateY], ([rx, ry]: number[]) =>
+    Math.abs(rx) < 0.05 && Math.abs(ry) < 0.05 ? 'none' : `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`,
+  );
 
   if (reduce) return <div className={className}>{children}</div>;
   return (
     <motion.div
-      className={cn('[transform-style:preserve-3d]', className)}
-      style={{ rotateX, rotateY, transformPerspective: 900 }}
+      className={className}
+      style={{ transform }}
       onPointerMove={(e) => {
         if (e.pointerType !== 'mouse') return;
         const r = e.currentTarget.getBoundingClientRect();
